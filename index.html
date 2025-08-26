@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Configuración general del documento -->
+  <meta charset="UTF-8" /> <!-- Define la codificación de caracteres -->
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" /> <!-- Permite que sea responsive -->
+  <meta content="ie=edge" http-equiv="X-UA-Compatible" /> <!-- Compatibilidad con navegadores antiguos -->
+  <title>Magical Mexico</title> <!-- Título que aparece en la pestaña del navegador -->
+  <link href="./pages/index.css" rel="stylesheet" /> <!-- Archivo CSS principal -->
+</head>
+
+<body class="site">
+  <!-- Contenedor principal de todo el sitio -->
+  <div class="site__wrapper">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+    <header class="banner site__section">
+      <!-- Espacio reservado para un banner o logo -->
+    </header>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+    <main class="main-content">
+
+      <!-- Sección del perfil del viajero -->
+      <section class="traveler-profile site__section">
+        <!-- Imagen del usuario -->
+        <img class="traveler-profile__image" src="./images/profile2.jpg" alt="Avatar" />
+
+        <!-- Detalles del perfil -->
+        <div class="traveler-profile__details">
+          <h1 class="traveler-profile__name">JOSE SOSA</h1> <!-- Nombre del usuario -->
+
+          <!-- Botón para abrir el modal de edición de perfil -->
+          <button id="button-edit" aria-label="Edit traveler profile" class="traveler-profile__edit-btn"
+            type="button"></button>
+
+          <p class="traveler-profile__bio">PhD in Information Technology</p> <!-- Biografía -->
+        </div>
+
+        <!-- Botón para abrir el modal de agregar un nuevo lugar -->
+        <button aria-label="Add new place" class="traveler-profile__add-place-btn" type="button"></button>
+      </section>
+
+      <!-- Sección de galería de lugares -->
+      <section class="places-gallery site__section">
+        <!-- Lista vacía que el JS llenará dinámicamente con tarjetas -->
+        <ul class="places-gallery__list"></ul>
+      </section>
+    </main>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer class="footer site__section">
+      <p class="footer__text">Mexico Magico</p>
+    </footer>
+
+    <!-- =========================
+         MODAL: Agregar nuevo lugar
+    ========================== -->
+    <div class="modal" id="modal-add-place">
+      <div class="modal__content">
+        <!-- Botón para cerrar el modal -->
+        <button aria-label="Close modal" class="modal__close" type="button"></button>
+
+        <h3 class="modal__title">Add New Place</h3>
+
+        <!-- Formulario de nuevo lugar -->
+        <form class="modal__form" id="form-new-place" novalidate>
+
+          <!-- Campo: título del lugar -->
+          <label class="modal__field">
+            <input id="place-title" class="modal__input modal__input_type_title" name="place-name" placeholder="Title"
+              minlength="2" maxlength="30" required type="text" />
+            <span class="modal__error" id="place-title-error"></span> <!-- Mensaje de error -->
+          </label>
+
+          <!-- Campo: URL de la imagen -->
+          <label class="modal__field">
+            <input id="place-image-url" class="modal__input modal__input_type_image-url" name="link"
+              placeholder="Image URL" required type="url" />
+            <span class="modal__error" id="place-image-url-error"></span>
+          </label>
+
+          <!-- Botón de enviar formulario -->
+          <button class="modal__button" type="submit">Create</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================
+         MODAL: Editar perfil
+    ========================== -->
+    <div class="modal" id="modal-edit-profile">
+      <div class="modal__content">
+        <!-- Botón cerrar -->
+        <button class="modal__close" type="button" aria-label="Close modal"></button>
+
+        <h3 class="modal__title">Edit Profile</h3>
+
+        <!-- Formulario para actualizar perfil -->
+        <form class="modal__form" id="form-edit-profile" novalidate>
+
+          <!-- Campo: nombre -->
+          <label class="modal__field">
+            <input id="edit-name" class="modal__input" name="name" placeholder="Your Name" minlength="2" maxlength="40"
+              required type="text" />
+          </label>
+
+          <!-- Campo: bio -->
+          <label class="modal__field">
+            <input id="edit-bio" class="modal__input" name="bio" placeholder="Your Bio" minlength="2" maxlength="200"
+              required type="text" />
+          </label>
+
+          <!-- Botón de guardar -->
+          <button class="modal__button" type="submit">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================
+         MODAL: Visualizar imagen
+    ========================== -->
+    <div class="modal" id="modal-image-view">
+      <div class="modal__content modal__content_content_image">
+        <!-- Botón cerrar -->
+        <button aria-label="Close modal" class="modal__close" type="button"></button>
+
+        <!-- Imagen que se abrirá en grande -->
+        <img alt="" class="modal__image" src="#" />
+
+        <!-- Pie de foto -->
+        <p class="modal__caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       TEMPLATE de tarjeta
+       (se clona con JS para cada lugar)
+  ========================== -->
+  <template id="template-place-card">
+    <li class="place-card">
+      <!-- Imagen del lugar -->
+      <img class="place-card__image" src="#" alt="" />
+
+      <!-- Botón eliminar tarjeta -->
+      <button aria-label="Remove place" class="place-card__delete-button" type="button"></button>
+
+      <!-- Contenedor de descripción -->
+      <div class="place-card__description">
+        <h2 class="place-card__title"></h2> <!-- Título dinámico -->
+        <!-- Botón de "like" -->
+        <button aria-label="Like place" class="place-card__like-button" type="button"></button>
+      </div>
+    </li>
+  </template>
+</body>
+
+<!-- Script principal que maneja toda la lógica -->
+<script src="./scripts/script.js"></script>
+
+</html>
